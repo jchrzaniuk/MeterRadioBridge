@@ -537,8 +537,9 @@ ich **jednocześnie** i samo rozpoznaje tryb każdej odebranej ramki. Nie musisz
 nic wybierać ani przełączać — liczniki T1 (np. wodomierze) i C1 (np. podzielniki
 ciepła Qundis) są łapane razem, bez utraty ramek.
 
-**Filtr odbiornika.** Do wyboru są trzy szerokości: 156 kHz (domyślna),
-234 kHz i 312 kHz. Najwięcej odczytów daje 156 kHz. Szerszy filtr wybierz
+**Filtr odbiornika.** Do wyboru są cztery szerokości: 156 kHz (domyślna),
+187 kHz, 234 kHz i 312 kHz. Najwięcej odczytów daje 156 kHz. Jeśli szerszy
+filtr jest potrzebny, zacznij od 187 kHz. Szerszy filtr wybierz
 tylko wtedy, gdy licznik jest w zasięgu, a odbiera się rzadko: może nadawać
 trochę obok swojej częstotliwości. Szerszy filtr przepuszcza też więcej szumu,
 więc najsłabsze liczniki mogą odbierać się gorzej. Po zapisaniu zmiany
