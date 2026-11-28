@@ -938,6 +938,7 @@ Osobne sterowniki w podziale na medium. **Pogrubione = potwierdzone na realnych 
 | **`bfw240radio`** | BFW (podzielnik radiowy) | bez klucza |
 | **`apatoreitn`** | Apator EITN (podzielnik elektroniczny) | bez klucza |
 | **`apatoreitn40`** | Apator E-ITN 40 (wersje 09 i 0D) | bez klucza |
+| **`hydroclima34`** | B METERS HYDROCLIMA (wersja 34) | bez klucza |
 
 > **Podzielniki Techem FHKV wersji 94** nadają pod jednym numerem dwie ramki:
 > jawną (stan bieżący, poprzedni i temperatury) oraz zaszyfrowaną (stan
