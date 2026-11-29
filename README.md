@@ -886,7 +886,7 @@ sterowników z dalszej części.
 | 💧 Woda | **Apator Naxom** (OP-04, OP-04-1a, OP-04-1b) | indywidualny 🔒 |
 | 💧 Woda | **Itron** (moduły radiowe ITW, m.in. we wodomierzach Allmess), **GWF** | jawne: bez; szyfrowane: 🔒 |
 | 💧 Woda | **Ultrimis** (telegram z kodem producenta APA), **Maddalena** (EVO868 i starszy moduł) | jawne: bez; szyfrowane: 🔒 |
-| 💧 Woda | **Engelmann** (wodomierz FAW) | jawny: bez klucza; szyfrowanego jeszcze nie odczytujemy |
+| 💧 Woda | **Engelmann** (wodomierz FAW) | jawne: bez; szyfrowane: 🔒 (od 1.17.217) |
 | 🔥 Ciepło | **Landis+Gyr** (UltraHeat T550 / UH50) | bez klucza |
 | 🔥 Ciepło | **Qundis** (QHeat 5.5) | jawne: bez; szyfrowane: 🔒 |
 | 🔥 Ciepło | **Engelmann** (SensoStar), **Itron** (m.in. Allmess UltraMaXX z modułem EquaScan hMIU) | jawne: bez; szyfrowane: 🔒 |
