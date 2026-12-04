@@ -187,6 +187,14 @@ Przy każdym liczniku zobaczysz:
 Kliknij licznik, żeby otworzyć jego szczegóły: aktualny odczyt, zużycie,
 ostatnie pomiary i zakres min–max, a niżej **konfigurację**.
 
+**Odczyty z ostatniej ramki** to wszystkie wartości z ostatniej ramki licznika.
+Znak **?** przy wartości oznacza, że licznik dołożył do niej własne rozszerzenie
+producenta, którego mostek nie rozpoznaje. Wartość jest prawdziwa, ale nazwa
+wielkości to przybliżenie, więc taki odczyt nie trafia do MQTT ani Home
+Assistanta. **Szczegóły (JSON)** pokazują to, co mostek zdekodował z ostatniej
+ramki: pola nazwane tak jak w MQTT i Home Assistancie, warstwę ramki
+(`telegram`) i rekordy DIF/VIF.
+
 ### Numer licznika a jego zapis w telegramie
 Panel i logi pokazują numer licznika **normalnie** — tak, jak czytasz go z
 tarczy. Ale jeśli zajrzysz w **surową ramkę** (hex w zakładce „Logi” lub przy
@@ -337,6 +345,7 @@ Sekcje opisane w kolejności od góry panelu.
 ### Dostęp do panelu (ustaw hasło!)
 Ustaw **Użytkownik** i **Hasło**, żeby panel wymagał logowania. Puste pole
 użytkownika = brak hasła (każdy w sieci ma dostęp do podglądu i ustawień).
+Zmiana loginu albo hasła działa po restarcie urządzenia.
 
 > 🔐 **Operacje wrażliwe wymagają ustawionego hasła.** Dopóki nie ustawisz hasła
 > panelu, **zablokowane** są (zwracają błąd 403):
@@ -368,7 +377,16 @@ Pozwala wysyłać odczyty do **Home Assistanta** lub innego brokera MQTT.
 - **Włącz MQTT** — przełącznik.
 - **Host / IP**, **Port** (zwykle 1883; z TLS zwykle 8883), **Użytkownik**, **Hasło** — dane brokera.
 - **TLS / SSL** i **Certyfikat CA (PEM)** — szyfrowanie połączenia, opis niżej.
+  Z certyfikatem CA mostek sprawdza też tożsamość brokera; bez CA połączenie jest
+  tylko szyfrowane.
 - **Prefix** — początek tematów MQTT (np. `wmbus`).
+- **Site ID** — drugi człon tematów, `{prefix}/{site_id}/…`; rozróżnia mostki na
+  jednym brokerze. Puste pole = MAC urządzenia bez separatorów. Pod polem panel
+  pokazuje wynikowy prefiks tematów.
+- **Minimalny odstęp publikacji [s]** — `0` publikuje każdy odczyt. Większy
+  odstęp zmniejsza ruch MQTT kosztem aktualności danych w Home Assistancie.
+- **Język nazw w Home Assistancie** — zmiana odświeża nazwy encji;
+  identyfikatory i historia zostają.
 - **Alert „licznik zaginął” — godziny** — po ilu godzinach ciszy wysłać alert,
   że licznik przestał nadawać (`0` = wyłączone). Pole jest widoczne po włączeniu
   MQTT. Dotyczy liczników z nadaną nazwą; alert idzie na temat
@@ -539,6 +557,15 @@ częstotliwości (różni je tylko sposób kodowania), więc urządzenie nasłuc
 ich **jednocześnie** i samo rozpoznaje tryb każdej odebranej ramki. Nie musisz
 nic wybierać ani przełączać — liczniki T1 (np. wodomierze) i C1 (np. podzielniki
 ciepła Qundis) są łapane razem, bez utraty ramek.
+
+W wariancie z modułem **MRB-P1** panel pokazuje też jego konfigurację. Tryb C2
+służy tylko do zabezpieczonej komunikacji mostka z modułem. Parowanie
+i przekazywanie kluczy wymagają hasła panelu; sekrety nie są później
+pokazywane ani zapisywane w kopii konfiguracji. Moduł okresowo wysyła
+zabezpieczony heartbeat; **Sprawdź teraz** robi świeży test w obie strony i nie
+zmienia konfiguracji. Zapis ramki z licznika P1 czeka na jedną pełną ramkę
+i zapisuje ją do pliku diagnostycznego; w tym czasie można opuścić ekran. Plik
+może zawierać dane o zużyciu — udostępniaj go tylko zaufanej osobie.
 
 **Filtr odbiornika.** Do wyboru są cztery szerokości: 156 kHz (domyślna),
 187 kHz, 234 kHz i 312 kHz. Najwięcej odczytów daje 156 kHz. Jeśli szerszy
