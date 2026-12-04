@@ -369,7 +369,10 @@ Pozwala wysyłać odczyty do **Home Assistanta** lub innego brokera MQTT.
 - **Host / IP**, **Port** (zwykle 1883; z TLS zwykle 8883), **Użytkownik**, **Hasło** — dane brokera.
 - **TLS / SSL** i **Certyfikat CA (PEM)** — szyfrowanie połączenia, opis niżej.
 - **Prefix** — początek tematów MQTT (np. `wmbus`).
-- **Alerty MQTT** — dodatkowe powiadomienia.
+- **Alert „licznik zaginął” — godziny** — po ilu godzinach ciszy wysłać alert,
+  że licznik przestał nadawać (`0` = wyłączone). Pole jest widoczne po włączeniu
+  MQTT. Dotyczy liczników z nadaną nazwą; alert idzie na temat
+  `{prefix}/{site_id}/{id}/alert`.
 
 Po włączeniu liczniki z nadaną nazwą pojawią się w Home Assistancie automatycznie
 (autodiscovery) jako encje — nie trzeba nic dopisywać w konfiguracji HA.
@@ -544,11 +547,6 @@ tylko wtedy, gdy licznik jest w zasięgu, a odbiera się rzadko: może nadawać
 trochę obok swojej częstotliwości. Szerszy filtr przepuszcza też więcej szumu,
 więc najsłabsze liczniki mogą odbierać się gorzej. Po zapisaniu zmiany
 urządzenie się restartuje. Wynik porównaj po dobie w kolumnie ramek licznika.
-
-### Alerty MQTT
-- **Alert „licznik zaginął” — godziny** — po ilu godzinach ciszy wysłać alert,
-  że licznik przestał nadawać (`0` = wyłączone). Wymaga włączonego MQTT i nadanej
-  nazwy licznika; alert idzie na temat `{prefix}/{id}/alert`.
 
 ### Strefa czasowa
 - **Strefa** — żeby czasy w panelu były lokalne. Do systemów zewnętrznych dane
