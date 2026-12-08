@@ -620,7 +620,9 @@ O instalacji zawsze decydujesz Ty.
   w tej sekcji panelu, a przy włączonym MQTT urządzenie wyśle alert
   `update_available` na temat `{prefix}/bridge/alert`.
 - **Sprawdź teraz** — sprawdza od razu i pokazuje wynik z krótkim opisem
-  wydania.
+  wydania. Gdy sprawdzenie się nie uda (brak internetu, serwer chwilowo
+  niedostępny), panel pokazuje pomarańczowe ostrzeżenie; urządzenie działa
+  dalej normalnie i spróbuje ponownie przy następnym sprawdzeniu.
 - **Zainstaluj teraz** — pojawia się, gdy jest dostępna nowsza wersja.
   Po potwierdzeniu urządzenie pobiera wydanie, instaluje je i restartuje się
   na kilkanaście sekund; odczyty i ustawienia zostają. Instalacja wymaga
