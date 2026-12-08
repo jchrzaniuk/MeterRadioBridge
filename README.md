@@ -307,6 +307,12 @@ go ręcznie, zanim się odezwie) ustawiasz:
 Zapisz przyciskiem **Dodaj licznik**. Urządzenie od razu odczytuje ostatnią
 ramkę tego licznika, więc wartości albo komunikat o złym kluczu zobaczysz bez
 czekania na kolejną transmisję. Licznik do usunięcia: **Usuń licznik**.
+Licznika sparowanego z modułem MRB-P1 nie usuniesz z panelu — najpierw trzeba
+odparować moduł lokalnie.
+
+Pod historią odczytów panel pokazuje **Min** i **Max**: najmniejszą i największą
+wartość od startu urządzenia albo od chwili, gdy bufor historii się zapełnił
+i najstarsze punkty wypadły.
 
 Gdy zapisanych liczników jest już 64, panel pokaże komunikat „Limit zapisanych
 liczników” i nie doda kolejnego. Usuń licznik, którego nie potrzebujesz,
@@ -561,7 +567,13 @@ ciepła Qundis) są łapane razem, bez utraty ramek.
 W wariancie z modułem **MRB-P1** panel pokazuje też jego konfigurację. Tryb C2
 służy tylko do zabezpieczonej komunikacji mostka z modułem. Parowanie
 i przekazywanie kluczy wymagają hasła panelu; sekrety nie są później
-pokazywane ani zapisywane w kopii konfiguracji. Moduł okresowo wysyła
+pokazywane ani zapisywane w kopii konfiguracji. Numer urządzenia, DEVICE ID
+i kod parowania są na karcie dołączonej do modułu; mostek sparuje tylko moduł
+zgodny z tą kartą. Zapisanych kluczy EK i AK nie da się odczytać — zostają
+w module, a pola w panelu służą wyłącznie do przekazania nowych („Pokaż” działa
+tylko dla właśnie wpisanej wartości). Nowe klucze trafiają najpierw do slotu
+testowego; dotychczasowa konfiguracja działa dalej, dopóki moduł nie odczyta
+poprawnej ramki nowymi kluczami. Moduł okresowo wysyła
 zabezpieczony heartbeat; **Sprawdź teraz** robi świeży test w obie strony i nie
 zmienia konfiguracji. Zapis ramki z licznika P1 czeka na jedną pełną ramkę
 i zapisuje ją do pliku diagnostycznego; w tym czasie można opuścić ekran. Plik
@@ -768,7 +780,8 @@ Co musisz zrobić:
    albo po 20 minutach, zależnie od tego, co nastąpi wcześniej. Licznik, który
    nadaje rzadko, może nie zdążyć z kompletem. Plik przygotujesz i tak, a
    zbieranie wcześniej przerwiesz przyciskiem **Zatrzymaj**.
-5. Spisz stan z wyświetlacza albo tarczy licznika.
+5. Spisz stan z wyświetlacza albo tarczy licznika. Bez niego trudno sprawdzić,
+   czy mostek odczytuje licznik poprawnie.
 6. Kliknij **Przygotuj plik**. Wpisz stan, jednostkę i godzinę odczytu.
    W polu **Uwagi** podaj producenta i model z naklejki licznika.
 7. Kliknij **Pobierz plik**. Plik `mrb-zgloszenie-<numer>-<data>-<godzina>.json`
