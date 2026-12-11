@@ -14,6 +14,11 @@ Firmware jest już wgrany. Ta instrukcja poprowadzi Cię przez uruchomienie i po
 kolei przez wszystkie funkcje. Nie instalujesz żadnego programu, nie podłączasz
 kabla do komputera — robisz wszystko w przeglądarce.
 
+Masz **MeterRadioBridge ETH** (Ethernet, zasilanie PoE)? Podłączenie, pierwsze
+uruchomienie, diodę i RS485 opisuje
+[instrukcja ETH](https://meterradiobridge.pl/eth-instrukcja). Liczniki, MQTT
+i pozostałe funkcje działają tak samo jak w tej instrukcji.
+
 ---
 
 ## 1. Co będzie potrzebne
