@@ -306,8 +306,10 @@ go ręcznie, zanim się odezwie) ustawiasz:
 > wydrukowany z prefiksem, np. „8 SEN 2086 3703”. Do pola **ID licznika** wpisz
 > po prostu osiem cyfr po oznaczeniu „SEN” (tu: `20863703`) — firmware sam
 > dopasuje je do ramki (nie odwracasz bajtów, nie przeliczasz na hex). iPerl ma
-> **wbudowany klucz fabryczny**, więc pola **Klucz AES** nie wypełniasz — licznik
-> czyta się automatycznie (sterownik `iperl`).
+> **wbudowany klucz fabryczny**, więc najpierw zostaw pole **Klucz AES** puste
+> (sterownik `iperl`). Klucz ten nie pasuje do każdego egzemplarza: jeśli mimo
+> odbioru ramek nie ma odczytu, poproś wodociągi o klucz AES do tego licznika
+> i wpisz go w tym polu.
 
 Zapisz przyciskiem **Dodaj licznik**. Urządzenie od razu odczytuje ostatnią
 ramkę tego licznika, więc wartości albo komunikat o złym kluczu zobaczysz bez
@@ -963,7 +965,7 @@ Osobne sterowniki w podziale na medium. **Pogrubione = potwierdzone na realnych 
 | **`apatorna1`** | Apator NA-1 | indywidualny klucz AES 🔒 |
 | **`apator_water_b6`** | Apator AT-WMBUS (wodomierz, format 05/07 lub 08/07) | klucz zerowy wbudowany |
 | **`apator172`** | Apator AT-WMBUS-17-2 (nakładka JS-02 Smart+/C+) | bez klucza w potwierdzonym wariancie |
-| **`iperl`** | Sensus iPerl | klucz fabryczny (wbudowany) |
+| **`iperl`** | Sensus iPerl | klucz fabryczny (wbudowany); część egzemplarzy 🔒 |
 | **`hydrus`** | Diehl Hydrus | klucz fabryczny (auto); per-instalacja 🔒 |
 | **`bmt`** | B METERS Hydrodigit | bez klucza (auto) |
 | `istawater` | ista | 🔒 |
