@@ -179,13 +179,20 @@ i wg rodzaju: **Woda**, **Ciepła woda**, **Ciepło**, **HCA** (podzielniki),
 **Energia**, **Gaz**, **Czujniki**. Filtry rodzajowe pokazują się tylko wtedy,
 gdy masz takie liczniki. Kliknij pigułkę, by zawęzić listę.
 
+Filtr **Alarmy** (od firmware 1.17.243) pokazuje liczniki, które same coś
+zgłaszają: trwający alarm (np. wyciek), błąd albo słabą baterię. Gdy nikt nic nie
+zgłasza, pigułki nie ma. Zdarzenia zapamiętane w liczniku, które już minęły, się
+nie liczą. Zły klucz AES też nie, bo to nie jest alarm licznika. Alarm trwający
+widać tylko u liczników, których kody alarmów mostek zna, a przy zaszyfrowanych
+dopiero po wpisaniu klucza.
+
 Przy każdym liczniku zobaczysz:
 
 | Symbol / pole | Znaczenie |
 |---|---|
 | 🔒 kłódka | Transmisja jest zaszyfrowana — potrzebny klucz AES, by odczytać wartości |
 | 🔋 ikona baterii | Licznik zgłasza niski poziom baterii |
-| ⚠️ trójkąt | Licznik zgłasza błąd/alarm |
+| ⚠️ trójkąt | Licznik zgłasza błąd/alarm; po najechaniu kursorem widać jaki |
 | pasek sygnału (RSSI) | Siła odbioru — im bliżej 0, tym lepiej (np. −60 jest lepsze niż −90) |
 | czas | Kiedy ostatnio słyszano licznik |
 
