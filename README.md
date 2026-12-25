@@ -971,10 +971,11 @@ Osobne sterowniki w podziale na medium. **Pogrubione = potwierdzone na realnych 
 | **`apator162`** | Apator AT-WMBUS-16-2 | klucz zerowy wbudowany |
 | **`apatorna1`** | Apator NA-1 | indywidualny klucz AES 🔒 |
 | **`apator_water_b6`** | Apator AT-WMBUS (wodomierz, format 05/07 lub 08/07) | klucz zerowy wbudowany |
-| **`apator172`** | Apator AT-WMBUS-17-2 (nakładka JS-02 Smart+/C+) | bez klucza w potwierdzonym wariancie |
+| **`apator172`** | Apator AT-WMBUS-17-2 (nakładka wodomierza SV-RTK 2,5) | bez klucza w potwierdzonym wariancie |
 | **`iperl`** | Sensus iPerl | klucz fabryczny (wbudowany); część egzemplarzy 🔒 |
 | **`hydrus`** | Diehl Hydrus | klucz fabryczny (auto); per-instalacja 🔒 |
 | **`bmt`** | B METERS Hydrodigit | bez klucza (auto) |
+| **`rfmtx1`** | B METERS RFM-TX1 (starsza nakładka, BMT 05/07) | bez klucza |
 | `istawater` | ista | 🔒 |
 
 ### 🔥 Ciepło (ciepłomierze)
@@ -983,6 +984,7 @@ Osobne sterowniki w podziale na medium. **Pogrubione = potwierdzone na realnych 
 | **`compact5`, `vario451`** | Techem | bez klucza |
 | **`sharky`** | Diehl Sharky | klucz fabryczny |
 | **`bmt`** | B METERS (Hydrocal M3) | bez klucza |
+| `rfmtx1` | B METERS RFM-TXH (BMT 06/04) | bez klucza |
 | standard EN | Techem / Landis+Gyr (OEM) | jawne: bez; szyfrowane: 🔒 |
 
 ### 🌡️ Podzielniki kosztów ciepła (HCA)
